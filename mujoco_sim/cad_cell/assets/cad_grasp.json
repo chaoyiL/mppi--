@@ -1,0 +1,21 @@
+{
+  "paths": {
+    "model": "cad_model",
+    "target": "target.json",
+    "finger": "finger.json",
+    "output": "../../../runs/cad_cell"
+  },
+  "workspace": {
+    "min_m": [-0.10, -0.40, -0.02],
+    "max_m": [0.10, -0.20, 0.08]
+  },
+  "localization": {
+    "support_z_m": 0.0
+  },
+  "grasp": {
+    "hover_clearance_m": 0.020
+  },
+  "scan": {
+    "working_distance_m": 0.353
+  }
+}

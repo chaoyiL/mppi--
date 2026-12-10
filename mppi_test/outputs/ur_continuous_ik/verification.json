@@ -1,0 +1,36 @@
+{
+  "episodes_verified": 1,
+  "all_checks_passed": true,
+  "reports": [
+    {
+      "seed": 0,
+      "success": true,
+      "states": 50,
+      "kinematics_consistent": true,
+      "continuous_wall_checks_passed": true,
+      "continuous_object_obstacle_checks_passed": true,
+      "position_error_mm": 1.7936201887458106e-12,
+      "orientation_error_deg": 0.0,
+      "planning_cadence_verified": false,
+      "fixed_endpoints_verified": true,
+      "continuous_ik": {
+        "samples": 197,
+        "sample_dt_s": 0.02,
+        "max_position_m": 3.7019456627258175e-09,
+        "max_orientation_rad": 4.020336791310796e-08,
+        "max_joint_speed_rad_s": [
+          0.23100442081281092,
+          0.057302826541905105,
+          0.10288888671092788,
+          0.09706546771637292,
+          0.5268403772780483,
+          0.17830988787359559
+        ]
+      },
+      "robot_tcp_alignment": {
+        "max_position_m": 3.701676715959824e-09,
+        "max_orientation_rad": 4.0201732880598506e-08
+      }
+    }
+  ]
+}

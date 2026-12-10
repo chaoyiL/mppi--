@@ -1,0 +1,87 @@
+{
+  "object": {
+    "a": 0.01,
+    "b": 0.006,
+    "c": 0.02,
+    "mass": 0.15,
+    "tcp_end": "negative_z",
+    "initial_tcp_position": [
+      0.6021528052786184,
+      0.0006796531688616943,
+      0.3940497482283082
+    ],
+    "initial_tcp_quaternion": [
+      0.35145700701164373,
+      -0.8751916101034074,
+      -0.002774375931683783,
+      -0.33243032452712906
+    ],
+    "marker_radius": 0.001,
+    "frame_length": 0.006
+  },
+  "obstacle": {
+    "length": 0.04,
+    "width": 0.016,
+    "band_width": 0.003,
+    "thickness": 0.01,
+    "center_x": 0.63,
+    "center_y": 0.0,
+    "center_z": 0.375,
+    "arc_segments": 48
+  },
+  "grippers": {
+    "enabled": true,
+    "layout": "fingertip",
+    "gap": 0.0,
+    "left": {
+      "face_width": 0.022,
+      "face_height": 0.032,
+      "thickness": 0.02,
+      "mass": 0.05
+    },
+    "right": {
+      "face_width": 0.022,
+      "face_height": 0.032,
+      "thickness": 0.02,
+      "mass": 0.05
+    }
+  },
+  "constraints": {
+    "object_obstacle_hard": true,
+    "object_obstacle_clearance": 5e-05
+  },
+  "wall": {
+    "x": 0.65,
+    "base_z": 0.35,
+    "visual_width": 0.036,
+    "visual_height": 0.04,
+    "visual_thickness": 0.003,
+    "clearance": 0.001
+  },
+  "target": {
+    "position": [
+      0.62,
+      0.0,
+      0.375
+    ],
+    "quaternion": [
+      0.7071067811865476,
+      0.0,
+      0.7071067811865476,
+      0.0
+    ],
+    "marker_radius": 0.001,
+    "frame_length": 0.006
+  },
+  "robot": {
+    "enabled": true,
+    "tool0_to_tcp_m_rad": [
+      -0.048718503239261766,
+      -0.01124755271719325,
+      0.1786,
+      0.0,
+      0.0,
+      0.22689280275926285
+    ]
+  }
+}

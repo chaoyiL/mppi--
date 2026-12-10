@@ -1,0 +1,83 @@
+{
+  "seed": 1,
+  "success": true,
+  "termination": "fixed_goal_reached",
+  "method": "fixed_endpoint_trajectory_optimization",
+  "planning_calls": 1,
+  "steps": 76,
+  "simulated_seconds": 6.08,
+  "initial_trajectory_steps": 161,
+  "candidates_evaluated": 481,
+  "initial_trajectory_strategy": "local_avoidance",
+  "initial_trajectory_path_mm": 71.56665715917023,
+  "straight_line_mm": 49.86142635669889,
+  "planning_seconds": 4.260319900000468,
+  "randomized_start": true,
+  "randomization": {
+    "translation_offset_m": [
+      0.0005910812350128358,
+      0.027027821779556115,
+      -0.014233615491214657
+    ],
+    "attempts": 1,
+    "orientation_error_deg": 139.09113147034373
+  },
+  "emergency_holds": 0,
+  "position_error_mm": 1.336936253271247e-12,
+  "orientation_error_deg": 1.9037152632957656e-13,
+  "path_length_mm": 78.70668917387492,
+  "angular_path_deg": 186.39969225805083,
+  "max_linear_speed_m_s": 0.029534987733273396,
+  "max_angular_speed_rad_s": 1.2961728708791944,
+  "max_overlap_mm3": 544.6108330895158,
+  "min_state_wall_clearance_mm": 10.00000000000012,
+  "initial_cost": 15.571463720667502,
+  "final_cost": 4.915915370177357,
+  "initial_cost_components": {
+    "overlap_volume_fraction": 13.36862638984815,
+    "path_length": 1.7954728738556747,
+    "control_jerk": 0.4073644569636788
+  },
+  "cost_components": {
+    "overlap_volume_fraction": 2.432931542570103,
+    "path_length": 2.0621270366685738,
+    "control_jerk": 0.4208567909386805
+  },
+  "continuous_ik": {
+    "joint_names": [
+      "shoulder_pan_joint",
+      "shoulder_lift_joint",
+      "elbow_joint",
+      "wrist_1_joint",
+      "wrist_2_joint",
+      "wrist_3_joint"
+    ],
+    "substeps": 4,
+    "sample_dt_s": 0.02,
+    "candidates_checked": 29,
+    "candidates_rejected": {
+      "no_solution": 0,
+      "joint_speed": 0
+    },
+    "joint_speed_limits_rad_s": [
+      3.141592653589793,
+      3.141592653589793,
+      3.141592653589793,
+      3.141592653589793,
+      3.141592653589793,
+      3.141592653589793
+    ],
+    "max_joint_speed_rad_s": [
+      0.41261443563931355,
+      0.7802872004460171,
+      1.0560479902007813,
+      2.0176098993612332,
+      0.9659747212791392,
+      1.3860089139730025
+    ]
+  },
+  "max_linear_jerk_m_s3": 0.7076706948394508,
+  "rms_linear_jerk_m_s3": 0.16263316434513617,
+  "max_angular_jerk_rad_s3": 19.601561257316487,
+  "rms_angular_jerk_rad_s3": 5.012556704517778
+}

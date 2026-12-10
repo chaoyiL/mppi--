@@ -1,0 +1,126 @@
+{
+  "episodes_verified": 10,
+  "all_checks_passed": true,
+  "reports": [
+    {
+      "seed": 0,
+      "success": true,
+      "states": 39,
+      "kinematics_consistent": true,
+      "continuous_wall_checks_passed": true,
+      "continuous_object_obstacle_checks_passed": true,
+      "position_error_mm": 1.2472560148319572e-16,
+      "orientation_error_deg": 0.0,
+      "planning_cadence_verified": false,
+      "fixed_endpoints_verified": true
+    },
+    {
+      "seed": 1,
+      "success": true,
+      "states": 59,
+      "kinematics_consistent": true,
+      "continuous_wall_checks_passed": true,
+      "continuous_object_obstacle_checks_passed": true,
+      "position_error_mm": 0.0,
+      "orientation_error_deg": 0.0,
+      "planning_cadence_verified": false,
+      "fixed_endpoints_verified": true
+    },
+    {
+      "seed": 2,
+      "success": true,
+      "states": 52,
+      "kinematics_consistent": true,
+      "continuous_wall_checks_passed": true,
+      "continuous_object_obstacle_checks_passed": true,
+      "position_error_mm": 8.300922883092143e-17,
+      "orientation_error_deg": 0.0,
+      "planning_cadence_verified": false,
+      "fixed_endpoints_verified": true
+    },
+    {
+      "seed": 3,
+      "success": true,
+      "states": 84,
+      "kinematics_consistent": true,
+      "continuous_wall_checks_passed": true,
+      "continuous_object_obstacle_checks_passed": true,
+      "position_error_mm": 0.0,
+      "orientation_error_deg": 0.0,
+      "planning_cadence_verified": false,
+      "fixed_endpoints_verified": true
+    },
+    {
+      "seed": 4,
+      "success": true,
+      "states": 56,
+      "kinematics_consistent": true,
+      "continuous_wall_checks_passed": true,
+      "continuous_object_obstacle_checks_passed": true,
+      "position_error_mm": 6.776263578034403e-18,
+      "orientation_error_deg": 0.0,
+      "planning_cadence_verified": false,
+      "fixed_endpoints_verified": true
+    },
+    {
+      "seed": 5,
+      "success": true,
+      "states": 66,
+      "kinematics_consistent": true,
+      "continuous_wall_checks_passed": true,
+      "continuous_object_obstacle_checks_passed": true,
+      "position_error_mm": 4.859851534871548e-17,
+      "orientation_error_deg": 0.0,
+      "planning_cadence_verified": false,
+      "fixed_endpoints_verified": true
+    },
+    {
+      "seed": 6,
+      "success": true,
+      "states": 80,
+      "kinematics_consistent": true,
+      "continuous_wall_checks_passed": true,
+      "continuous_object_obstacle_checks_passed": true,
+      "position_error_mm": 1.1689054672109345e-16,
+      "orientation_error_deg": 0.0,
+      "planning_cadence_verified": false,
+      "fixed_endpoints_verified": true
+    },
+    {
+      "seed": 7,
+      "success": true,
+      "states": 66,
+      "kinematics_consistent": true,
+      "continuous_wall_checks_passed": true,
+      "continuous_object_obstacle_checks_passed": true,
+      "position_error_mm": 2.752857078576476e-18,
+      "orientation_error_deg": 0.0,
+      "planning_cadence_verified": false,
+      "fixed_endpoints_verified": true
+    },
+    {
+      "seed": 8,
+      "success": true,
+      "states": 80,
+      "kinematics_consistent": true,
+      "continuous_wall_checks_passed": true,
+      "continuous_object_obstacle_checks_passed": true,
+      "position_error_mm": 4.2351647362715017e-19,
+      "orientation_error_deg": 0.0,
+      "planning_cadence_verified": false,
+      "fixed_endpoints_verified": true
+    },
+    {
+      "seed": 9,
+      "success": true,
+      "states": 59,
+      "kinematics_consistent": true,
+      "continuous_wall_checks_passed": true,
+      "continuous_object_obstacle_checks_passed": true,
+      "position_error_mm": 4.3706900078321897e-16,
+      "orientation_error_deg": 0.0,
+      "planning_cadence_verified": false,
+      "fixed_endpoints_verified": true
+    }
+  ]
+}

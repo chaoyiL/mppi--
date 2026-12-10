@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "tcp_edge_translation_m": [0.0, -0.0078, 0.0],
+  "open_width_m": 0.046,
+  "finger_thickness_m": 0.010,
+  "finger_length_m": 0.030,
+  "min_clearance_m": 0.002,
+  "calibration_sigma_m": 0.0005,
+  "calibration_method": "image-derived + one-time gauge pending"
+}

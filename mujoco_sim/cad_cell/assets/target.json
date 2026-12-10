@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "cad_sha256": "089b58521f5f6c250a3c13bffd12e94312614e76e26556b568e1e48c037c3d67",
+  "kind": "seam_plane",
+  "point_part_m": [0.0, -0.039, 0.0015],
+  "observation_point_part_m": [0.0, -0.039, 0.0075],
+  "normal_part": [0.0, 1.0, 0.0],
+  "tangent_part": [1.0, 0.0, 0.0],
+  "body_side": 1,
+  "observable": "color_edge",
+  "search_band_m": 0.0015,
+  "target_width_m": 0.018,
+  "min_contrast": 8.0,
+  "notes": "物理 seam 为 y=-39；顶部可见前缘在 y=-39,z=7.5。绿色拉环中心有未入 CAD 的黑色连接块，量产前需用真实图确认可见边。"
+}

@@ -1,0 +1,100 @@
+Insertion_Sim 核心实现检查与本机复现记录
+检查日期：2026-11-23
+
+结论
+当前源码包提供可运行的 MuJoCo 插装实验场景及基础接口。
+修复 Windows 中文路径加载问题后，物理自检、双路 RGB-D、扩展复现验证及原生查看器均已运行。
+本次没有实现或验证自动抓取、自动插入，也没有发现 MPPI 算法代码。
+当前目录未包含 .git，检查对象是现有文件，无法核对提交历史。
+
+一、功能与实现
+
+1. 场景与物理：scene.xml、assets/
+   UR5e 六个转动关节、Hand-E 两个滑块、自由插头、固定插座与桌面。
+   编译后 nq=15、nv=14、nu=7、nbody=23（包含 world）、ngeom=514、nmesh=425。
+   29 个外部网格文件引用均存在；其余网格主要由 XML 内嵌顶点定义。
+   仿真步长 0.002 s，implicitfast 积分器，重力为世界 -Z 的 9.81 m/s²。
+   六个机械臂关节使用带力限幅的位置伺服；夹爪只驱动 Slider_1，finger_sync 约束同步 Slider_2。
+   多数机械臂部件启用 gravcomp=1；位置伺服与重力补偿属于此场景的控制配置。
+   插头为 20 g 自由刚体；插头、孔壁、夹爪凝胶面均有独立碰撞几何及摩擦参数。
+   夹爪凝胶为刚性接触块，不包含软体形变或触觉成像。
+
+2. 初始化与扰动：sim.py 的 load_scene / reset
+   从 experiment_start 关键帧恢复 qpos、控制目标和仿真动态状态。
+   插头可叠加世界 XY 平移及绕世界 Z 的偏航，角度参数单位为度。
+   四元数为 wxyz，偏航左乘初始姿态；重复 reset 不累积上次偏移。
+   非有限偏移与错误长度的 XY 参数会在改变状态前被拒绝。
+
+3. 自检与交互：sim.py 的 check / main
+   check 先运行 150 步落稳，再转动 wrist_3 0.05 rad 并令夹爪目标为 0.012 m，运行 250 步。
+   校验状态有限、腕关节误差、两指到位和插头/桌面接触；它是空载检查。
+   view 使用 MuJoCo 原生 viewer，可通过关节与 Control 面板直接操作。
+   tcp_target 是可视化 mocap 目标，未绑定 IK、规划器或末端跟踪控制器。
+
+4. 观测与几何接口：sim.py 的 capture_rgbd
+   两个腕部相机 sl_sensor、sl_sensor_orthogonal 同步输出 RGB、米制光轴深度、K 和 T_world_camera。
+   外参将相机右/下/前坐标变换到世界坐标；采集只更新运动学，不推进仿真时间。
+   相机内参按实际渲染尺寸及 fovy 计算，不能直接使用 XML custom 中遗留的真实相机标称内参替代。
+   深度是理想渲染真值，没有传感器噪声。编译模型 nsensor=0，没有单独的腕部力矩传感器。
+   可用 data.contact / mj_contactForce 读取接触对及接触力，但这不是法兰六维力传感器数据。
+   socket_port 局部 +Z 沿世界 +Y 指向孔内；尖端的局部 Z 为正表示越过入口平面。
+   初始采集图中，主相机可看到插头与插座标记板；副相机主要看到前方桌面与地面。
+   后续视觉任务需要根据运动阶段验证目标可见性。
+
+二、发现并修复的问题
+
+阻塞问题：原 load_scene 使用 MjModel.from_xml_path 的绝对路径。
+在当前 Windows 路径 D:\Projects\mppi测试\Insertion_Sim 下，原版执行 sim.py check 报：
+ValueError: ParseXML: Error opening file ... scene.xml: No such file or directory
+文件实际存在；将 XML 与资产读成内存数据后，同版本引擎成功编译。
+修复：由 pathlib 读取场景与 assets/ 文件，再以 from_xml_string(..., assets=...) 交给 MuJoCo VFS。
+场景 XML、网格、物理参数和原始 requirements.txt 均未修改。
+参考：MuJoCo 3.3.7 Python 文档，Structs 部分的 assets 字典/VFS 接口：
+https://mujoco.readthedocs.io/en/3.3.7/python.html#structs
+
+复现入口原来只覆盖 Linux，且没有持续验证脚本。
+补充 reproduce.py、requirements-lock.txt、README 的 Windows 操作步骤及生成物忽略规则。
+原有命令 check、view、capture 保持可用。
+
+三、实测结果
+
+环境：Windows x64，Python 3.11.14，MuJoCo 3.3.7，NumPy 1.26.4。
+独立环境：Insertion_Sim/.venv。当前默认 Python 3.13 不用于本次运行。
+
+原有 check：
+OK  t=0.800 s  wrist error=0.000203 rad
+sliders=0.01204/0.01211 m  plug/table contact=True
+
+扩展验证：
+- 三次 reset 后运行自检，qpos 在绝对容差 1e-12 内一致。
+- 世界坐标偏航与 XY 扰动正确；重复 reset 不累积扰动，非法参数不改变 qpos。
+- 持续仿真至 10 s，无任何 MuJoCo 物理警告；最大绝对广义速度约 3.51e-6。
+- 桌面对插头的接触法向力合计 0.1962 N，与 0.02 kg × 9.81 m/s² 一致。
+- 对齐插入 15 mm，孔壁接触数为零；沿孔口 +X 偏移 1 mm，触发 socket_wall_1 接触。
+  该项通过直接设置插头位姿检查静态几何，没有执行机械臂接触插入。
+- 两路 RGB 均为 512×512×3 uint8；深度为 512×512 float32，全部有限且大于零。
+- 主相机深度范围约 0.04884～0.74218 m，副相机约 0.09087～1.70999 m。
+- 512×512 时，主相机 fx=fy=256，副相机约 333.626，两者 cx=cy=255.5。
+- 采集前后 qpos/qvel/ctrl/time 不变；仿真到 0.5 s 后，320×240 采集的内参与外参检查通过。
+- 原生 MuJoCo 窗口已实际显示机械臂与插装工作台，并保留开启供交互查看。
+
+机器可读记录与图像：outputs/report.json、outputs/wrist.npz、outputs/wrist_rgb.png、outputs/scene.png。
+report.json 由 reproduce.py 重新运行生成，以该文件中的当前数值为准。
+
+四、已有能力的边界
+
+仓库没有 MPPI 采样/滚动优化、代价函数、轨迹规划、IK、视觉估计、抓取状态机、
+接触插入控制或任务成功判据。README 提到的原工程实验不在本源码包中。
+目前复现的是仿真底座、位置伺服自检、静态配合和观测接口。
+如果下一阶段要做 MPPI，需要另行实现状态/动作定义、预测模型、代价函数、控制循环及任务验收。
+
+五、重新运行（在 Insertion_Sim 目录的 PowerShell 中）
+
+.\.venv\Scripts\python.exe sim.py check
+.\.venv\Scripts\python.exe reproduce.py
+.\.venv\Scripts\python.exe sim.py capture outputs\manual_wrist.npz
+.\.venv\Scripts\python.exe sim.py view
+
+无 OpenGL 时可运行 reproduce.py --skip-render --output outputs\physics_only，
+该模式的报告状态为 passed_physics_only，不覆盖完整渲染验证结果。
+如需重建环境，参见 README 的 Windows 步骤及 requirements-lock.txt。

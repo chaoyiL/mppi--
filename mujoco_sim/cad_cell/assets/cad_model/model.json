@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "cad_sha256": "089b58521f5f6c250a3c13bffd12e94312614e76e26556b568e1e48c037c3d67",
+  "source_name": "module_merged.stl",
+  "units": "m",
+  "frame": "part",
+  "body_component": null,
+  "tab_components": 1,
+  "body_volume_m3": 1.1694344047371803e-05,
+  "tab_volume_m3": 8.823620668427105e-07,
+  "body_watertight": true,
+  "tab_watertight": true,
+  "sample_spacing_m": 0.00025,
+  "sample_seed": 0,
+  "edge_angle_deg": 20.0
+}

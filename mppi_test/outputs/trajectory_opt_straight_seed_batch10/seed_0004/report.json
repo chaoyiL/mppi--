@@ -1,0 +1,50 @@
+{
+  "seed": 4,
+  "success": true,
+  "termination": "fixed_goal_reached",
+  "method": "fixed_endpoint_trajectory_optimization",
+  "planning_calls": 1,
+  "steps": 55,
+  "simulated_seconds": 4.4,
+  "initial_trajectory_steps": 73,
+  "candidates_evaluated": 481,
+  "initial_trajectory_strategy": "local_avoidance",
+  "initial_trajectory_path_mm": 28.042522506996626,
+  "straight_line_mm": 26.11277839324621,
+  "planning_seconds": 1.6904342000198085,
+  "randomized_start": true,
+  "randomization": {
+    "translation_offset_m": [
+      0.022152805278618404,
+      0.0006796531688616943,
+      0.019049748228308162
+    ],
+    "attempts": 1,
+    "orientation_error_deg": 150.98823363760778
+  },
+  "emergency_holds": 0,
+  "position_error_mm": 6.776263578034403e-18,
+  "orientation_error_deg": 7.271100580111707e-14,
+  "path_length_mm": 55.714410416729876,
+  "angular_path_deg": 173.24725659618264,
+  "max_linear_speed_m_s": 0.028682267133472276,
+  "max_angular_speed_rad_s": 1.4811302618617064,
+  "max_overlap_mm3": 1162.422704727703,
+  "min_state_wall_clearance_mm": 10.000000000000009,
+  "initial_cost": 14.300853083694694,
+  "final_cost": 7.395560148940291,
+  "initial_cost_components": {
+    "overlap_volume_fraction": 12.680832956226876,
+    "path_length": 0.9561367214519392,
+    "control_jerk": 0.6638834060158797
+  },
+  "cost_components": {
+    "overlap_volume_fraction": 5.307761034358023,
+    "path_length": 1.5678484654822253,
+    "control_jerk": 0.519950649100043
+  },
+  "max_linear_jerk_m_s3": 0.4842116321471114,
+  "rms_linear_jerk_m_s3": 0.14880384174330422,
+  "max_angular_jerk_rad_s3": 30.777718960727668,
+  "rms_angular_jerk_rad_s3": 8.865445947351551
+}

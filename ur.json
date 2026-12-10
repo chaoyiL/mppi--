@@ -1,0 +1,21 @@
+{
+  "host": "192.168.1.200",
+  "expected_tcp_m_rad": [
+    -0.048718503239261766,
+    -0.01124755271719325,
+    0.1786,
+    0.0,
+    0.0,
+    0.22689280275926285
+  ],
+  "payload_mass_kg": 2.5,
+  "payload_cog_m": [-0.004,0,0],
+  "receive_frequency_hz": 125.0,
+  "state_timeout_s": 1.0,
+  "control_timeout_s": 5.0,
+  "joint_stop_deceleration_rad_s2": 1.0,
+  "linear_stop_deceleration_m_s2": 0.5,
+  "move_joint_tolerance_rad": 0.001,
+  "move_tcp_position_tolerance_m": 0.001,
+  "move_tcp_rotation_tolerance_rad": 0.01
+}

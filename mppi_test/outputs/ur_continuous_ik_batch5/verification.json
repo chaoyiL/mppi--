@@ -1,0 +1,156 @@
+{
+  "episodes_verified": 5,
+  "all_checks_passed": true,
+  "reports": [
+    {
+      "seed": 0,
+      "success": true,
+      "states": 101,
+      "kinematics_consistent": true,
+      "continuous_wall_checks_passed": true,
+      "continuous_object_obstacle_checks_passed": true,
+      "position_error_mm": 1.0235813427553278e-12,
+      "orientation_error_deg": 0.0,
+      "planning_cadence_verified": false,
+      "fixed_endpoints_verified": true,
+      "continuous_ik": {
+        "samples": 401,
+        "sample_dt_s": 0.02,
+        "max_position_m": 9.93167618280149e-09,
+        "max_orientation_rad": 9.303184239933473e-08,
+        "max_joint_speed_rad_s": [
+          0.4832952529536666,
+          0.6476557816444517,
+          0.9662807001342255,
+          1.1490822716404225,
+          1.226782527496706,
+          0.9865782589548733
+        ]
+      },
+      "robot_tcp_alignment": {
+        "max_position_m": 9.161968268333729e-09,
+        "max_orientation_rad": 9.30169816607926e-08
+      }
+    },
+    {
+      "seed": 1,
+      "success": true,
+      "states": 77,
+      "kinematics_consistent": true,
+      "continuous_wall_checks_passed": true,
+      "continuous_object_obstacle_checks_passed": true,
+      "position_error_mm": 1.336936253271247e-12,
+      "orientation_error_deg": 0.0,
+      "planning_cadence_verified": false,
+      "fixed_endpoints_verified": true,
+      "continuous_ik": {
+        "samples": 305,
+        "sample_dt_s": 0.02,
+        "max_position_m": 9.275331675290782e-09,
+        "max_orientation_rad": 8.293039977612371e-08,
+        "max_joint_speed_rad_s": [
+          0.41261443563931355,
+          0.7802872004460171,
+          1.0560479902007813,
+          2.0176098993612332,
+          0.9659747212791392,
+          1.3860089139730025
+        ]
+      },
+      "robot_tcp_alignment": {
+        "max_position_m": 9.275331675290782e-09,
+        "max_orientation_rad": 8.292037706068459e-08
+      }
+    },
+    {
+      "seed": 2,
+      "success": true,
+      "states": 60,
+      "kinematics_consistent": true,
+      "continuous_wall_checks_passed": true,
+      "continuous_object_obstacle_checks_passed": true,
+      "position_error_mm": 6.75322303455564e-13,
+      "orientation_error_deg": 0.0,
+      "planning_cadence_verified": false,
+      "fixed_endpoints_verified": true,
+      "continuous_ik": {
+        "samples": 237,
+        "sample_dt_s": 0.02,
+        "max_position_m": 9.26873852587646e-09,
+        "max_orientation_rad": 6.101456364191039e-08,
+        "max_joint_speed_rad_s": [
+          0.34985155725072437,
+          0.8653743659984947,
+          1.124240717459024,
+          2.3881517989971845,
+          0.8443710613969868,
+          0.778389351937625
+        ]
+      },
+      "robot_tcp_alignment": {
+        "max_position_m": 9.268738649317497e-09,
+        "max_orientation_rad": 6.101456364191039e-08
+      }
+    },
+    {
+      "seed": 3,
+      "success": true,
+      "states": 62,
+      "kinematics_consistent": true,
+      "continuous_wall_checks_passed": true,
+      "continuous_object_obstacle_checks_passed": true,
+      "position_error_mm": 4.57779573576996e-13,
+      "orientation_error_deg": 0.0,
+      "planning_cadence_verified": false,
+      "fixed_endpoints_verified": true,
+      "continuous_ik": {
+        "samples": 245,
+        "sample_dt_s": 0.02,
+        "max_position_m": 9.252076440625074e-09,
+        "max_orientation_rad": 9.916377773110628e-08,
+        "max_joint_speed_rad_s": [
+          0.3977551586053285,
+          0.2713936041014553,
+          0.2542953645322532,
+          0.9344810240570101,
+          1.0534318252210295,
+          1.5246748636191132
+        ]
+      },
+      "robot_tcp_alignment": {
+        "max_position_m": 7.719043614495614e-09,
+        "max_orientation_rad": 9.672476812839419e-08
+      }
+    },
+    {
+      "seed": 4,
+      "success": true,
+      "states": 60,
+      "kinematics_consistent": true,
+      "continuous_wall_checks_passed": true,
+      "continuous_object_obstacle_checks_passed": true,
+      "position_error_mm": 3.5108336400983764e-13,
+      "orientation_error_deg": 0.0,
+      "planning_cadence_verified": false,
+      "fixed_endpoints_verified": true,
+      "continuous_ik": {
+        "samples": 237,
+        "sample_dt_s": 0.02,
+        "max_position_m": 5.5028148210440995e-09,
+        "max_orientation_rad": 8.08702429813747e-08,
+        "max_joint_speed_rad_s": [
+          0.7517713174003071,
+          0.31545226414118055,
+          0.6221341386017709,
+          1.683867750563446,
+          1.5612799604856065,
+          2.110579370684934
+        ]
+      },
+      "robot_tcp_alignment": {
+        "max_position_m": 5.502814869336243e-09,
+        "max_orientation_rad": 8.087024277877812e-08
+      }
+    }
+  ]
+}
